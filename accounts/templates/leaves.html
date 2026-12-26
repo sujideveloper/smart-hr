@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Need a break?</h1><a href="{% url 'home' %}">Back</a></div>
+
+<form method="post" class="card">
+  {% csrf_token %}{{ form.as_p }}
+  <button>Send request</button>
+</form>
+
+<div class="card">
+  <h2>My leaves</h2>
+  {% for l in history %}
+    <p>{{ l.start }} to {{ l.end }}: {{ l.reason }} (<b>{{ l.status }}</b>)</p>
+  {% empty %}
+    <p>No leave requests yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

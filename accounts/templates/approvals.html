@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Leave approvals</h1><a href="{% url 'home' %}">Back</a></div>
+
+{% for l in pending %}
+<div class="card">
+  <b>{{ l.user.username }}</b>: {{ l.start }} to {{ l.end }}
+  <p>{{ l.reason }}</p>
+  {% if l.away %}
+    <p style="color:#a3341f"><b>Risky:</b> {{ l.away }} other(s) on leave in these dates.</p>
+  {% else %}
+    <p style="color:#0f6b5c"><b>Safe to approve:</b> no one else is on leave.</p>
+  {% endif %}
+  <form method="post" action="{% url 'decide' l.pk 'Approved' %}" style="display:inline">
+    {% csrf_token %}<button>Approve</button>
+  </form>
+  <form method="post" action="{% url 'decide' l.pk 'Rejected' %}" style="display:inline">
+    {% csrf_token %}<button>Reject</button>
+  </form>
+</div>
+{% empty %}
+<div class="card">No requests waiting.</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Announcements</h1><a href="{% url 'home' %}">Back</a></div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  <input type="text" name="text" maxlength="200" placeholder="Write an announcement" required>
+  <p><button>Post</button></p>
+</form>
+
+<div class="card">
+  {% for n in news %}
+    <p>{{ n.text }} <small>({{ n.created|date:"d M Y" }})</small></p>
+  {% empty %}
+    <p>No announcements yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .circle{width:130px;height:130px;border-radius:50%;background:#c3e2d1;color:#173a5e;font-size:18px;border:8px solid #dde3e9}
+  .circle:disabled{opacity:.4}
+</style>
+
+<div class="hero">
+  <h1>{{ title }}, {{ user.username }}!</h1>
+  <p>{{ message }}</p>
+  Role: {{ user.get_role_display }}
+</div>
+
+<div class="card">
+  <b>Announcements</b>
+  {% for n in news %}
+    <p>{{ n.text }}</p>
+  {% empty %}
+    <p>No announcements yet.</p>
+  {% endfor %}
+</div>
+
+<div class="card" style="display:flex;gap:30px;justify-content:center;text-align:center">
+  <form method="post" action="{% url 'check_in' %}">
+    {% csrf_token %}
+    <button class="circle" {% if today %}disabled{% endif %}>Check in</button>
+    <p>{% if today %}{{ today.check_in|time:"h:i A" }}{% else %}Start your work{% endif %}</p>
+  </form>
+  <form method="post" action="{% url 'check_out' %}">
+    {% csrf_token %}
+    <button class="circle" {% if not today or today.check_out %}disabled{% endif %}>Check out</button>
+    <p>{% if today.check_out %}{{ today.check_out|time:"h:i A" }}{% else %}Finish your work{% endif %}</p>
+  </form>
+</div>
+
+<div class="card"><a href="{% url 'leaves' %}">Apply leave</a></div>
+
+{% if user.role == "MANAGER" or user.role == "ADMIN" %}
+<div class="card"><a href="{% url 'approvals' %}">Leave approvals</a></div>
+{% endif %}
+
+{% if user.role == "HR" or user.role == "ADMIN" %}
+<div class="card"><a href="{% url 'members' %}">Members</a></div>
+<div class="card"><a href="{% url 'announcements' %}">Post announcement</a></div>
+{% endif %}
+
+<form method="post" action="{% url 'logout' %}" class="card">
+  {% csrf_token %}
+  <button>Log out</button>
+</form>
+{% endblock %}

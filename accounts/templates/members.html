@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Your people</h1><a href="{% url 'home' %}">Back</a></div>
+<form method="post" class="card">
+  {% csrf_token %}{{ form.as_p }}
+  <button>Add member</button>
+</form>
+{% for u in users %}
+<div class="card">
+  <b>{{ u.username }}</b> · {{ u.get_role_display }} · {{ u.is_active|yesno:"Active,Inactive" }}
+  <form method="post" action="{% url 'deactivate' u.pk %}">
+    {% csrf_token %}<button>Deactivate</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}
