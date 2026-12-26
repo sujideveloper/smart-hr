@@ -36,3 +36,4 @@ Task assignment, HR attendance page, auto-escalation to HR, MySQL and deployment
 ![Login page](screenshots/login.png)
 ![Home page](screenshots/home.png)
 ![Smart Leave Advisor](screenshots/risky.png)
+- Manager assigns tasks and employees mark them done

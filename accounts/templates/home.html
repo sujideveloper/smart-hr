@@ -33,10 +33,23 @@
   </form>
 </div>
 
+<div class="card">
+  <b>My tasks</b>
+  {% for t in my_tasks %}
+    <form method="post" action="{% url 'task_done' t.pk %}">
+      {% csrf_token %}
+      <p>{{ t.title }} <button>Done</button></p>
+    </form>
+  {% empty %}
+    <p>No pending tasks.</p>
+  {% endfor %}
+</div>
+
 <div class="card"><a href="{% url 'leaves' %}">Apply leave</a></div>
 
 {% if user.role == "MANAGER" or user.role == "ADMIN" %}
 <div class="card"><a href="{% url 'approvals' %}">Leave approvals</a></div>
+<div class="card"><a href="{% url 'tasks' %}">Team tasks</a></div>
 {% endif %}
 
 {% if user.role == "HR" or user.role == "ADMIN" %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Team tasks</h1><a href="{% url 'home' %}">Back</a></div>
+
+<form method="post" class="card">
+  {% csrf_token %}
+  <p>
+    <select name="employee" required>
+      {% for e in employees %}
+        <option value="{{ e.pk }}">{{ e.username }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <input type="text" name="title" maxlength="200" placeholder="Type the task" required>
+  <p><button>Assign</button></p>
+</form>
+
+<div class="card">
+  {% for t in all_tasks %}
+    <p><b>{{ t.user.username }}</b>: {{ t.title }} ({% if t.done %}Done{% else %}Pending{% endif %})</p>
+  {% empty %}
+    <p>No tasks yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

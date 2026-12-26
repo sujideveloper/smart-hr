@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .forms import MemberForm, LeaveForm
-from .models import User, Attendance, Leave, Announcement
+from .models import User, Attendance, Leave, Announcement, Task
 from .greeting import get_greeting
 
 def check_hr(user):
@@ -20,7 +20,8 @@ def home(request):
     today = Attendance.objects.filter(user=request.user, date=timezone.localdate()).first()
     title, message = get_greeting()
     news = Announcement.objects.order_by("-created")[:5]
-    return render(request, "home.html", {"today": today, "title": title, "message": message, "news": news})
+    my_tasks = Task.objects.filter(user=request.user, done=False)
+    return render(request, "home.html", {"today": today, "title": title, "message": message, "news": news, "my_tasks": my_tasks})
 
 @login_required
 @require_POST
@@ -100,3 +101,24 @@ def announcements(request):
         return redirect("announcements")
     news = Announcement.objects.order_by("-created")
     return render(request, "announcements.html", {"news": news})
+
+@login_required
+def tasks(request):
+    check_manager(request.user)
+    employees = User.objects.filter(role="EMPLOYEE", is_active=True).order_by("username")
+    if request.method == "POST":
+        title = request.POST.get("title", "").strip()
+        employee = get_object_or_404(employees, pk=request.POST.get("employee"))
+        if title:
+            Task.objects.create(user=employee, title=title[:200])
+        return redirect("tasks")
+    all_tasks = Task.objects.order_by("done", "-id")
+    return render(request, "tasks.html", {"employees": employees, "all_tasks": all_tasks})
+
+@login_required
+@require_POST
+def task_done(request, pk):
+    task = get_object_or_404(Task, pk=pk, user=request.user)
+    task.done = True
+    task.save()
+    return redirect("home")
