@@ -31,3 +31,8 @@ Open http://127.0.0.1:8000, and set your user's role to Admin at /admin.
 
 ## Planned
 Task assignment, HR attendance page, auto-escalation to HR, MySQL and deployment.
+
+## Screenshots
+![Login page](screenshots/login.png)
+![Home page](screenshots/home.png)
+![Smart Leave Advisor](screenshots/risky.png)
