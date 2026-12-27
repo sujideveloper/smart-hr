@@ -163,3 +163,11 @@ def attendance(request):
             status = "Not checked in"
         rows.append({"user": u, "record": a, "status": status})
     return render(request, "attendance.html", {"rows": rows, "today": today})
+
+from .models import Activity
+
+@login_required
+def activity(request):
+    check_hr(request.user)
+    logs = Activity.objects.select_related("user").order_by("-created")[:50]
+    return render(request, "activity.html", {"logs": logs})

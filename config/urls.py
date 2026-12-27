@@ -19,4 +19,5 @@ urlpatterns = [
     path("tasks/", views.tasks, name="tasks"),
     path("tasks/<int:pk>/done/", views.task_done, name="task_done"),
     path("attendance/", views.attendance, name="attendance"),
+    path("activity/", views.activity, name="activity"),
 ]

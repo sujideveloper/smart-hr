@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Activity log</h1><p>Latest 50 actions</p><a href="{% url 'home' %}">Back</a></div>
+
+<div class="card">
+  {% for a in logs %}
+    <p><b>{{ a.user.username }}</b>: {{ a.action }}<br>
+    <small>{{ a.created|date:"d M Y, h:i A" }}</small></p>
+  {% empty %}
+    <p>No activity yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
