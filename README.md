@@ -6,9 +6,11 @@ An HR web app built with Django for attendance and leave management.
 - Login and logout with roles: Admin, HR, Manager, Employee
 - Add and deactivate members (HR and Admin)
 - Daily check in and check out
+- HR attendance page showing who is present or on leave
 - Apply for leave, with no overlapping requests
 - Approve or reject leave (Manager and Admin)
 - Smart Leave Advisor: warns if others are on approved leave on the same dates
+- Manager assigns tasks and employees mark them done
 - Greeting and daily motivation based on the time of day
 - Announcements from HR
 
@@ -30,10 +32,9 @@ python manage.py runserver
 Open http://127.0.0.1:8000, and set your user's role to Admin at /admin.
 
 ## Planned
-Task assignment, HR attendance page, auto-escalation to HR, MySQL and deployment.
+Auto-escalation to HR, activity log, MySQL and deployment.
 
 ## Screenshots
 ![Login page](screenshots/login.png)
 ![Home page](screenshots/home.png)
 ![Smart Leave Advisor](screenshots/risky.png)
-- Manager assigns tasks and employees mark them done

@@ -55,6 +55,7 @@
 {% if user.role == "HR" or user.role == "ADMIN" %}
 <div class="card"><a href="{% url 'members' %}">Members</a></div>
 <div class="card"><a href="{% url 'announcements' %}">Post announcement</a></div>
+<div class="card"><a href="{% url 'attendance' %}">Attendance</a></div>
 {% endif %}
 
 <form method="post" action="{% url 'logout' %}" class="card">

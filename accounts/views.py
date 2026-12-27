@@ -122,3 +122,23 @@ def task_done(request, pk):
     task.done = True
     task.save()
     return redirect("home")
+
+@login_required
+def attendance(request):
+    check_hr(request.user)
+    today = timezone.localdate()
+    records = {a.user_id: a for a in Attendance.objects.filter(date=today)}
+    on_leave = set(Leave.objects.filter(
+        status="Approved", start__lte=today, end__gte=today
+    ).values_list("user_id", flat=True))
+    rows = []
+    for u in User.objects.filter(is_active=True, is_superuser=False).order_by("username"):
+        a = records.get(u.pk)
+        if a:
+            status = "Present"
+        elif u.pk in on_leave:
+            status = "On leave"
+        else:
+            status = "Not checked in"
+        rows.append({"user": u, "record": a, "status": status})
+    return render(request, "attendance.html", {"rows": rows, "today": today})

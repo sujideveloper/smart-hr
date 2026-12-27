@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><h1>Today's attendance</h1><p>{{ today|date:"d M Y" }}</p><a href="{% url 'home' %}">Back</a></div>
+
+<div class="card">
+  <table style="width:100%;text-align:left">
+    <tr><th>Name</th><th>Status</th><th>In</th><th>Out</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.user.username }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ r.record.check_in|time:"h:i A"|default:"-" }}</td>
+      <td>{{ r.record.check_out|time:"h:i A"|default:"-" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No members yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
