@@ -1,3 +1,4 @@
+from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import render, redirect, get_object_or_404
@@ -7,6 +8,8 @@ from .forms import MemberForm, LeaveForm
 from .models import User, Attendance, Leave, Announcement, Task
 from .greeting import get_greeting
 
+ESCALATE_AFTER = timedelta(days=2)
+
 def check_hr(user):
     if user.role not in ("HR", "ADMIN"):
         raise PermissionDenied
@@ -14,6 +17,20 @@ def check_hr(user):
 def check_manager(user):
     if user.role not in ("MANAGER", "ADMIN"):
         raise PermissionDenied
+
+def escalate_old_leaves():
+    Leave.objects.filter(
+        status="Waiting", created__lte=timezone.now() - ESCALATE_AFTER
+    ).update(status="Escalated")
+
+def statuses_for(user):
+    if user.role == "MANAGER":
+        return ["Waiting"]
+    if user.role == "HR":
+        return ["Escalated"]
+    if user.role == "ADMIN":
+        return ["Waiting", "Escalated"]
+    raise PermissionDenied
 
 @login_required
 def home(request):
@@ -41,6 +58,7 @@ def check_out(request):
 
 @login_required
 def leaves(request):
+    escalate_old_leaves()
     form = LeaveForm(request.POST or None, user=request.user)
     if form.is_valid():
         form.instance.user = request.user
@@ -51,8 +69,10 @@ def leaves(request):
 
 @login_required
 def approvals(request):
-    check_manager(request.user)
-    pending = Leave.objects.filter(status="Waiting").exclude(user=request.user).order_by("start")
+    escalate_old_leaves()
+    pending = Leave.objects.filter(
+        status__in=statuses_for(request.user)
+    ).exclude(user=request.user).order_by("start")
     for leave in pending:
         others = Leave.objects.filter(
             status="Approved", start__lte=leave.end, end__gte=leave.start
@@ -63,9 +83,10 @@ def approvals(request):
 @login_required
 @require_POST
 def decide(request, pk, action):
-    check_manager(request.user)
+    escalate_old_leaves()
     leave = get_object_or_404(
-        Leave.objects.exclude(user=request.user), pk=pk, status="Waiting")
+        Leave.objects.exclude(user=request.user),
+        pk=pk, status__in=statuses_for(request.user))
     if action in ("Approved", "Rejected"):
         leave.status = action
         leave.save()

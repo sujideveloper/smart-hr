@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils import timezone
 
 class User(AbstractUser):
     class Role(models.TextChoices):
@@ -25,6 +26,7 @@ class Leave(models.Model):
     end = models.DateField()
     reason = models.CharField(max_length=200)
     status = models.CharField(max_length=10, default="Waiting")
+    created = models.DateTimeField(default=timezone.now)
 
 class Announcement(models.Model):
     text = models.CharField(max_length=200)

@@ -8,7 +8,8 @@ An HR web app built with Django for attendance and leave management.
 - Daily check in and check out
 - HR attendance page showing who is present or on leave
 - Apply for leave, with no overlapping requests
-- Approve or reject leave (Manager and Admin)
+- Approve or reject leave (Manager, HR for escalated requests, and Admin)
+- Leave requests unanswered for 2 days move to HR
 - Smart Leave Advisor: warns if others are on approved leave on the same dates
 - Manager assigns tasks and employees mark them done
 - Greeting and daily motivation based on the time of day
@@ -32,7 +33,7 @@ python manage.py runserver
 Open http://127.0.0.1:8000, and set your user's role to Admin at /admin.
 
 ## Planned
-Auto-escalation to HR, activity log, MySQL and deployment.
+Activity log, MySQL and deployment.
 
 ## Screenshots
 ![Login page](screenshots/login.png)
