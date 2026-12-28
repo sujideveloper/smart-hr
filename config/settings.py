@@ -75,16 +75,31 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": "smart_hr",
-        "USER": "root",
-        "PASSWORD": (BASE_DIR / "db_password.txt").read_text().strip(),
-        "HOST": "127.0.0.1",
-        "PORT": "3306",
+if (BASE_DIR / "db_password.txt").exists():
+    # My laptop: MySQL
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "smart_hr",
+            "USER": "root",
+            "PASSWORD": (BASE_DIR / "db_password.txt").read_text().strip(),
+            "HOST": "127.0.0.1",
+            "PORT": "3306",
+        }
     }
-}
+else:
+    # Online server: SQLite, with debug turned off
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
+    DEBUG = False
+    ALLOWED_HOSTS = [".pythonanywhere.com"]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    STATIC_ROOT = BASE_DIR / "static"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
