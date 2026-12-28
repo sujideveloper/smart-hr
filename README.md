@@ -48,3 +48,4 @@ Tests and deployment.
 ![Login page](screenshots/login.png)
 ![Home page](screenshots/home.png)
 ![Smart Leave Advisor](screenshots/risky.png)
+- Automated tests for login, permissions, attendance and leave rules
