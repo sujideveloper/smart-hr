@@ -49,3 +49,4 @@ Tests and deployment.
 ![Home page](screenshots/home.png)
 ![Smart Leave Advisor](screenshots/risky.png)
 - Automated tests for login, permissions, attendance and leave rules
+**Live site:** https://ssujitha.pythonanywhere.com
